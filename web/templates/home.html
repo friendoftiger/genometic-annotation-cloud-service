@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block body %}
+<section class="home-hero">
+  <div class="container">
+    <div class="eyebrow">AWS modernization portfolio project</div>
+    <h1>Genomics Annotation Service</h1>
+    <p>A cloud-style workflow for submitting VCF files, processing annotation jobs asynchronously, and managing result retention across local and AWS-inspired backends.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('login') }}">Open Workspace</a>
+      {% if session.get('is_authenticated') %}
+        <a class="btn btn-default" href="{{ url_for('annotate') }}">Submit VCF</a>
+      {% endif %}
+    </div>
+    <div class="metric-strip">
+      <div class="metric">
+        <strong>S3</strong>
+        <span>Input and result object storage</span>
+      </div>
+      <div class="metric">
+        <strong>SQS</strong>
+        <span>Asynchronous worker dispatch</span>
+      </div>
+      <div class="metric">
+        <strong>DynamoDB</strong>
+        <span>Annotation job metadata</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="app-main">
+  <div class="container">
+    {% include 'messages.html' %}
+    <div class="section-grid">
+      <section class="feature-card">
+        <div class="eyebrow">Workflow</div>
+        <h2>Submit annotation jobs</h2>
+        <p>Upload a VCF file and create a pending annotation request that can be processed by the local worker or an AWS-backed queue implementation.</p>
+      </section>
+      <section class="feature-card">
+        <div class="eyebrow">Processing</div>
+        <h2>Run jobs asynchronously</h2>
+        <p>The worker model mirrors the original EC2, SNS, and SQS design while remaining runnable on a laptop for portfolio review.</p>
+      </section>
+      <section class="feature-card">
+        <div class="eyebrow">Retention</div>
+        <h2>Archive and restore results</h2>
+        <p>Completed outputs can expire for free users and be restored after upgrading, preserving the original Glacier-style product flow.</p>
+      </section>
+    </div>
+  </div>
+</main>
+{% endblock %}

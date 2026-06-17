@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+{% block page_title %}Account Profile{% endblock %}
+{% block page_subtitle %}Manage identity details and the retention plan used by the annotation result workflow.{% endblock %}
+
+{% block body %}
+  {% include "header.html" %}
+
+  <main class="app-main">
+    <div class="container">
+      <section class="content-panel">
+        <div class="panel-heading-row">
+          <div>
+            <div class="eyebrow">Identity</div>
+            <h2>{{ session['name'] }}</h2>
+          </div>
+          <span class="status-pill">{{ session['role'].replace('_', ' ')|title }}</span>
+        </div>
+
+        <form role="form" action="{{ url_for('profile') }}" method="POST">
+          <div class="row">
+            <div class="form-group col-md-6">
+              <label for="primary_identity">Identity ID</label>
+              <input type="text" class="form-control" id="primary_identity" name="primary_identity" disabled="disabled" value="{{ session['primary_identity'] }}">
+            </div>
+            <div class="form-group col-md-6">
+              <label for="name">Name</label>
+              <input type="text" class="form-control" id="name" name="name" placeholder="Full name" required="required" value="{{ session['name'] }}">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="form-group col-md-6">
+              <label for="email">Email</label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="me@example.com" required="required" value="{{ session['email'] }}">
+            </div>
+            <div class="form-group col-md-6">
+              <label for="institution">Institution or department</label>
+              <input type="text" class="form-control" id="institution" name="institution" required="required" value="{{ session['institution'] }}">
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+            {% if session['role'] == "free_user" %}
+              <a class="btn btn-default" href="{{ url_for('subscribe') }}">Upgrade Retention</a>
+            {% else %}
+              <a class="btn btn-default" href="{{ url_for('unsubscribe') }}">Return to Free Plan</a>
+            {% endif %}
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+{% endblock %}

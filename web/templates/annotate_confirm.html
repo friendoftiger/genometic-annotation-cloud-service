@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Job Created{% endblock %}
+{% block page_title %}Annotation Request Received{% endblock %}
+{% block page_subtitle %}The job is queued and ready for the worker process to pick up.{% endblock %}
+
+{% block body %}
+  {% include "header.html" %}
+  <main class="app-main">
+    <div class="container">
+      <section class="content-panel">
+        <div class="panel-heading-row">
+          <div>
+            <div class="eyebrow">Request ID</div>
+            <h2 class="monospaced">{{ job_id }}</h2>
+          </div>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <p>Your annotation request was received. Start or keep the local worker running to process it.</p>
+        <div class="action-row">
+          <a class="btn btn-primary" href="{{ url_for('annotation_details', id=job_id) }}">View Details</a>
+          <a class="btn btn-default" href="{{ url_for('annotations_list') }}">All Jobs</a>
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock %}

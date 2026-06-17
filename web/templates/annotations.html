@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Annotations{% endblock %}
+{% block page_title %}Annotation Jobs{% endblock %}
+{% block page_subtitle %}Review submitted VCF files, job state, result availability, and per-job logs from the local cloud workflow.{% endblock %}
+
+{% block body %}
+  {% include "header.html" %}
+  <main class="app-main">
+    <div class="container">
+      <section class="content-panel">
+        <div class="panel-heading-row">
+          <div>
+            <div class="eyebrow">Workspace</div>
+            <h2>My annotations</h2>
+          </div>
+          <a class="btn btn-primary" href="{{ url_for('annotate') }}">New Job</a>
+        </div>
+
+        {% if annotations %}
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Request Time</th>
+                  <th>VCF File</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for annotation in annotations %}
+                  <tr>
+                    <td class="monospaced">
+                      <a href="{{ url_for('annotation_details', id=annotation['job_id']) }}">{{ annotation['job_id'] }}</a>
+                    </td>
+                    <td>{{ annotation['submit_time'] }}</td>
+                    <td>{{ annotation['input_file_name'] }}</td>
+                    <td><span class="status-pill {{ annotation['job_status']|lower }}">{{ annotation['job_status'] }}</span></td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="empty-state">
+            <h2>No annotation jobs yet</h2>
+            <p>Submit a VCF file to create your first annotation request.</p>
+            <a class="btn btn-primary" href="{{ url_for('annotate') }}">Submit VCF</a>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+  </main>
+{% endblock %}

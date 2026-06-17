@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Annotation Details{% endblock %}
+{% block page_title %}Annotation Details{% endblock %}
+{% block page_subtitle %}Inspect request metadata, input files, generated result files, and annotation logs for a single job.{% endblock %}
+
+{% block body %}
+  {% include "header.html" %}
+
+  <main class="app-main">
+    <div class="container">
+      <section class="content-panel">
+        <div class="panel-heading-row">
+          <div>
+            <div class="eyebrow">Job</div>
+            <h2 class="monospaced">{{ annotation['job_id'] }}</h2>
+          </div>
+          <span class="status-pill {{ annotation['job_status']|lower }}">{{ annotation['job_status'] }}</span>
+        </div>
+
+        <dl class="detail-list">
+          <dt>Request time</dt>
+          <dd>{{ annotation['submit_time'] }}</dd>
+          <dt>VCF input file</dt>
+          <dd><a href="{{ annotation['input_file_url'] }}">{{ annotation['input_file_name'] }}</a></dd>
+          {% if annotation['job_status'] == "COMPLETED" %}
+            <dt>Complete time</dt>
+            <dd>{{ annotation['complete_time'] }}</dd>
+            <dt>Annotated result</dt>
+            <dd>
+              {% if free_access_expired %}
+                <a href="{{ url_for('subscribe') }}">Upgrade to Premium for download</a>
+              {% elif 'restore_message' in annotation %}
+                {{ annotation['restore_message'] }}
+              {% elif 'result_file_url' in annotation %}
+                <a href="{{ annotation['result_file_url'] }}">Download result</a>
+              {% endif %}
+            </dd>
+            <dt>Annotation log</dt>
+            <dd><a href="{{ url_for('annotation_log', id=annotation['job_id']) }}">View log</a></dd>
+          {% endif %}
+        </dl>
+
+        <div class="action-row">
+          <a class="btn btn-default" href="{{ url_for('annotations_list') }}">Back to Jobs</a>
+          {% if annotation['job_status'] == "COMPLETED" and 'result_file_url' in annotation %}
+            <a class="btn btn-primary" href="{{ annotation['result_file_url'] }}">Download Result</a>
+          {% endif %}
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock %}

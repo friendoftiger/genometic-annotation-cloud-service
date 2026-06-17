@@ -1,0 +1,15 @@
+<script type="text/javascript">
+function pageUpdate(timeoutDelay, redirectUrl) {
+  timeoutDelay = typeof timeoutDelay !== 'undefined' ? timeoutDelay : 3000;
+  redirectUrl = typeof redirectUrl !== 'undefined' ? redirectUrl : window.location.href;
+  window.setTimeout(function() {
+    window.location.href = redirectUrl;
+  }, timeoutDelay);
+}
+
+$(function() {
+  $('#flash').delay(1500).fadeIn('normal', function() {
+    $(this).delay(3000).fadeOut();
+  });
+});
+</script>

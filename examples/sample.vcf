@@ -1,0 +1,14 @@
+##fileformat=VCFv4.2
+##source=GAS-local-demo
+##reference=mock-GRCh38
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total read depth">
+##INFO=<ID=AF,Number=A,Type=Float,Description="Alternate allele frequency">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=GQ,Number=1,Type=Integer,Description="Genotype quality">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE_001
+chr1	10177	rs-demo-001	A	AC	72.4	PASS	DP=48;AF=0.42	GT:GQ:DP	0/1:61:48
+chr1	10352	rs-demo-002	T	TA	58.1	PASS	DP=35;AF=0.31	GT:GQ:DP	0/1:54:35
+chr2	204321	rs-demo-003	G	A	99.0	PASS	DP=82;AF=0.50	GT:GQ:DP	1/1:90:82
+chr7	55019017	rs-demo-004	C	T	41.7	q10	DP=21;AF=0.18	GT:GQ:DP	0/1:32:21
+chr12	25398284	rs-demo-005	G	T	88.6	PASS	DP=64;AF=0.47	GT:GQ:DP	0/1:76:64

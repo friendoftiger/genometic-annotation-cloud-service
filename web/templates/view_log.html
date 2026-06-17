@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Annotation Log{% endblock %}
+{% block page_title %}Annotation Log{% endblock %}
+{% block page_subtitle %}Review processing output for the selected annotation job.{% endblock %}
+
+{% block body %}
+  {% include "header.html" %}
+
+  <main class="app-main">
+    <div class="container">
+      <section class="content-panel">
+        <div class="panel-heading-row">
+          <div>
+            <div class="eyebrow">Request ID</div>
+            <h2 class="monospaced">{{ job_id }}</h2>
+          </div>
+          <a class="btn btn-default" href="{{ url_for('annotation_details', id=job_id) }}">Back to Details</a>
+        </div>
+        <pre class="log-output">{{ log_file_contents }}</pre>
+      </section>
+    </div>
+  </main>
+{% endblock %}

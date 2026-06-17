@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Upgrade{% endblock %}
+{% block page_title %}Upgrade Result Retention{% endblock %}
+{% block page_subtitle %}Premium mode restores archived outputs and keeps completed annotation results available for download.{% endblock %}
+
+{% block body %}
+  {% include "header.html" %}
+  <main class="app-main">
+    <div class="container">
+      <section class="content-panel">
+        <div class="panel-heading-row">
+          <div>
+            <div class="eyebrow">Retention plan</div>
+            <h2>Premium access</h2>
+          </div>
+          <span class="status-pill">Restore archives</span>
+        </div>
+
+        <div class="section-grid">
+          <div class="feature-card">
+            <h2>Restore archived files</h2>
+            <p>Archived result files are moved back into active result storage after upgrading.</p>
+          </div>
+          <div class="feature-card">
+            <h2>Keep downloads available</h2>
+            <p>Completed annotation outputs remain accessible from the job detail page.</p>
+          </div>
+          <div class="feature-card">
+            <h2>Mirror cloud behavior</h2>
+            <p>The local workflow preserves the original Glacier-style restore experience.</p>
+          </div>
+        </div>
+
+        <form role="form" action="{{ url_for('subscribe') }}" method="post" id="subscribe_form" name="subscribe_submit">
+          <div class="action-row">
+            <button id="bill-me" class="btn btn-primary" type="submit">Upgrade Plan</button>
+            <a class="btn btn-default" href="{{ url_for('profile') }}">Back to Profile</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+{% endblock %}

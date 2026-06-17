@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Plan Updated{% endblock %}
+{% block page_title %}Premium Access Enabled{% endblock %}
+{% block page_subtitle %}Archived result files are now eligible for restore into active storage.{% endblock %}
+
+{% block body %}
+  {% include "header.html" %}
+  <main class="app-main">
+    <div class="container">
+      <section class="content-panel">
+        <div class="panel-heading-row">
+          <div>
+            <div class="eyebrow">Plan status</div>
+            <h2>Subscription updated</h2>
+          </div>
+          <span class="status-pill completed">Premium</span>
+        </div>
+        <p>Your profile is now on the Premium plan. Previously archived result files have been restored when available.</p>
+        <div class="action-row">
+          <a class="btn btn-primary" href="{{ url_for('annotations_list') }}">View Annotation Jobs</a>
+          <a class="btn btn-default" href="{{ url_for('profile') }}">Profile</a>
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock %}

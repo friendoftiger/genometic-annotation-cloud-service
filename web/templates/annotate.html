@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Annotate{% endblock %}
+
+{% block page_title %}Submit Annotation Job{% endblock %}
+{% block page_subtitle %}Upload a VCF file to create a queued annotation job. The local worker will process it and publish result and log files to the workspace.{% endblock %}
+
+{% block body %}
+  {% include "header.html" %}
+
+  <main class="app-main">
+    <div class="container">
+      <section class="content-panel">
+        <div class="panel-heading-row">
+          <div>
+            <div class="eyebrow">Input</div>
+            <h2>VCF upload</h2>
+          </div>
+          <span class="status-pill pending">Creates pending job</span>
+        </div>
+
+        <form role="form" action="{{ url_for('create_annotation_job_request') }}" method="post" enctype="multipart/form-data">
+          <div class="upload-zone">
+            <label for="upload-file">Select VCF input file</label>
+            <input class="file-input" type="file" name="file" id="upload-file" accept=".vcf,.txt" required />
+          </div>
+
+          <div class="action-row">
+            <button class="btn btn-primary" type="submit">Submit Job</button>
+            <a class="btn btn-default" href="{{ url_for('annotations_list') }}">View Jobs</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+{% endblock %}
